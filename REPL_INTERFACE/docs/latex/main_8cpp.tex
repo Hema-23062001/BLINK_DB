@@ -1,0 +1,75 @@
+\doxysection{src/main.cpp File Reference}
+\hypertarget{main_8cpp}{}\label{main_8cpp}\index{src/main.cpp@{src/main.cpp}}
+
+
+REPL (Read-\/\+Eval-\/\+Print Loop) interface for \doxylink{classBlinkDB}{Blink\+DB}.  
+
+
+{\ttfamily \#include "{}blinkdb.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+Include dependency graph for main.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{main_8cpp_a613de056a7f986a5e2e1103272eae571}{parse\+Quoted\+Value}} (std\+::istringstream \&iss)
+\begin{DoxyCompactList}\small\item\em Helper function to parse input and extract quoted values. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Main function implementing the REPL interface. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+REPL (Read-\/\+Eval-\/\+Print Loop) interface for \doxylink{classBlinkDB}{Blink\+DB}. 
+
+\begin{DoxyAuthor}{Author}
+Hema R 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+March 31, 2025 
+\end{DoxyDate}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{main_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+\index{main.cpp@{main.cpp}!main@{main}}
+\index{main@{main}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Main function implementing the REPL interface. 
+
+\begin{DoxyReturn}{Returns}
+0 on successful execution
+\end{DoxyReturn}
+This function creates a \doxylink{classBlinkDB}{Blink\+DB} instance and enters a loop that\+:
+\begin{DoxyEnumerate}
+\item Prompts the user for input
+\item Parses the command (SET, GET, DEL)
+\item Executes the appropriate operation on the database
+\item Displays the result and timing information
+\item Continues until the user enters EXIT or QUIT 
+\end{DoxyEnumerate}\Hypertarget{main_8cpp_a613de056a7f986a5e2e1103272eae571}\label{main_8cpp_a613de056a7f986a5e2e1103272eae571} 
+\index{main.cpp@{main.cpp}!parseQuotedValue@{parseQuotedValue}}
+\index{parseQuotedValue@{parseQuotedValue}!main.cpp@{main.cpp}}
+\doxysubsubsection{\texorpdfstring{parseQuotedValue()}{parseQuotedValue()}}
+{\footnotesize\ttfamily std\+::string parse\+Quoted\+Value (\begin{DoxyParamCaption}\item[{std\+::istringstream \&}]{iss }\end{DoxyParamCaption})}
+
+
+
+Helper function to parse input and extract quoted values. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em iss} & Input string stream containing the command \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The parsed value, with quotes removed if present
+\end{DoxyReturn}
+This function checks if the next character in the input stream is a quote. If it is, it reads until the closing quote. Otherwise, it reads the next token. 

@@ -1,0 +1,438 @@
+\doxysection{Redis\+Server Class Reference}
+\hypertarget{classRedisServer}{}\label{classRedisServer}\index{RedisServer@{RedisServer}}
+
+
+Redis-\/compatible server with master-\/slave replication support.  
+
+
+
+
+Collaboration diagram for Redis\+Server\+:
+% FIG 0
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classRedisServer_a860b2086e94ab63b0790a3f955ce1bb2}{Redis\+Server}} (int port=9001, int max\+\_\+threads=20, bool master=true)
+\begin{DoxyCompactList}\small\item\em Constructor that initializes the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_a12edc31f03b182655478c2149e3a4e05}{add\+Slave\+Server}} (const std\+::string \&address, int port)
+\begin{DoxyCompactList}\small\item\em Add a slave server to the master\textquotesingle{}s list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_af981270b5de172dda19e0e9c1564576a}{set\+Master\+Server}} (const std\+::string \&address, int port)
+\begin{DoxyCompactList}\small\item\em Set the master server for a slave. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_a0294432f08add5f0815a2d6e05f37f3f}{start}} ()
+\begin{DoxyCompactList}\small\item\em Start the server and begin accepting connections. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_ac105e9f599a7601e6b720eff4dacbe71}{stop}} ()
+\begin{DoxyCompactList}\small\item\em Stop the server gracefully and persist data. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRedisServer_a88c0f3a1850743a315e0458506e01ab2}{\texorpdfstring{$\sim$}{\string~}\+Redis\+Server}} ()
+\item 
+\mbox{\hyperlink{classRedisServer_ad09f72e19295242c1efa521c92858d9f}{Redis\+Server}} (int port=9001, int max\+\_\+threads=100)
+\begin{DoxyCompactList}\small\item\em Constructor that initializes the server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_a0294432f08add5f0815a2d6e05f37f3f}{start}} ()
+\begin{DoxyCompactList}\small\item\em Start the server and begin accepting connections. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_ac105e9f599a7601e6b720eff4dacbe71}{stop}} ()
+\begin{DoxyCompactList}\small\item\em Stop the server gracefully. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classRedisServer_a88c0f3a1850743a315e0458506e01ab2}{\texorpdfstring{$\sim$}{\string~}\+Redis\+Server}} ()
+\begin{DoxyCompactList}\small\item\em Destructor that cleans up resources. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{classRedisServer_a95d7cdaea5cab2de041067cf323f0541}{connect\+To\+Server}} (const std\+::string \&address, int port)
+\begin{DoxyCompactList}\small\item\em Connect to a remote server (slave or master) \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classRedisServer_a38497a88d0d34f36602212692b5ab45c}{find\+Healthy\+Slave}} ()
+\begin{DoxyCompactList}\small\item\em Find a healthy slave server for load balancing. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classRedisServer_ad359deda9e3981aa5d924c67fbc1b354}{is\+Slave\+Healthy}} (size\+\_\+t index)
+\begin{DoxyCompactList}\small\item\em Check if a slave server is healthy and responsive. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classRedisServer_a7372a93d626d9716f0f5e8e7ab7146d5}{forward\+To\+Slave}} (const std\+::string \&raw\+\_\+message, int client\+\_\+fd)
+\begin{DoxyCompactList}\small\item\em Forward a request to a slave server. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_a11e5dd57491f68519d60ad49e31328bd}{replicate\+To\+Slaves}} (const std\+::string \&command)
+\begin{DoxyCompactList}\small\item\em Replicate a write command to all slave servers. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_ac82dbf36e036a4fa95ee0e3aa9e75814}{process\+Message}} (const std\+::string \&raw\+\_\+message, int client\+\_\+fd)
+\begin{DoxyCompactList}\small\item\em Process a client message according to the RESP protocol. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_a46319d6434609cf83613d88c6b27422a}{handle\+Client}} (int client\+\_\+fd)
+\begin{DoxyCompactList}\small\item\em Handle communication with a connected client. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_ac82dbf36e036a4fa95ee0e3aa9e75814}{process\+Message}} (const std\+::string \&raw\+\_\+message, int client\+\_\+fd)
+\begin{DoxyCompactList}\small\item\em Process a client message according to the RESP protocol. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classRedisServer_a46319d6434609cf83613d88c6b27422a}{handle\+Client}} (int client\+\_\+fd)
+\begin{DoxyCompactList}\small\item\em Handle communication with a connected client. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBlinkDB}{Blink\+DB}} \mbox{\hyperlink{classRedisServer_a753c02a3cd567a0dbcb665bd8ca12d76}{db}}
+\item 
+int \mbox{\hyperlink{classRedisServer_a6cd8f729365c90d458e4113d8c249e71}{server\+\_\+fd}}
+\item 
+std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classThreadPool}{Thread\+Pool}} $>$ \mbox{\hyperlink{classRedisServer_acd177aa70d8f1f7e9c22c2bb95cfffca}{thread\+\_\+pool}}
+\item 
+std\+::atomic$<$ bool $>$ \mbox{\hyperlink{classRedisServer_ab0bd4855459202d50f43df24e4efd344}{is\+\_\+running}} \{true\}
+\item 
+bool \mbox{\hyperlink{classRedisServer_a4fbb5ceec73f82601df821d9f1397b64}{is\+\_\+master}} = true
+\item 
+std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{classRedisServer_a38d12a03a6f207eb7ff37dff02efe147}{slave\+\_\+servers}}
+\item 
+std\+::string \mbox{\hyperlink{classRedisServer_a47f30aff96234db81cae567b42ba5cdc}{master\+\_\+address}}
+\item 
+int \mbox{\hyperlink{classRedisServer_a32bbadcca6cb1164b221008b70f79b02}{master\+\_\+port}}
+\item 
+std\+::atomic$<$ size\+\_\+t $>$ \mbox{\hyperlink{classRedisServer_afc2b7b291139c8e32c0b1d2bf2320314}{current\+\_\+slave}} \{0\}
+\item 
+std\+::unordered\+\_\+map$<$ size\+\_\+t, std\+::chrono\+::time\+\_\+point$<$ std\+::chrono\+::steady\+\_\+clock $>$ $>$ \mbox{\hyperlink{classRedisServer_afb0266d4c0c1cfbf007ab08f60070c39}{last\+\_\+health\+\_\+check}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Redis-\/compatible server with master-\/slave replication support. 
+
+Redis-\/compatible server implementation for \doxylink{classBlinkDB}{Blink\+DB}.
+
+Implements a server that can operate in either master or slave mode, supporting read/write operations with load balancing and replication.
+
+Implements a server that accepts connections and processes Redis commands, interfacing with the \doxylink{classBlinkDB}{Blink\+DB} database for storage operations. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classRedisServer_a860b2086e94ab63b0790a3f955ce1bb2}\label{classRedisServer_a860b2086e94ab63b0790a3f955ce1bb2} 
+\index{RedisServer@{RedisServer}!RedisServer@{RedisServer}}
+\index{RedisServer@{RedisServer}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{RedisServer()}{RedisServer()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Redis\+Server\+::\+Redis\+Server (\begin{DoxyParamCaption}\item[{int}]{port = {\ttfamily 9001},  }\item[{int}]{max\+\_\+threads = {\ttfamily 20},  }\item[{bool}]{master = {\ttfamily true} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor that initializes the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & Port number to listen on (default\+: 9001) \\
+\hline
+{\em max\+\_\+threads} & Maximum number of concurrent threads (default\+: 20) \\
+\hline
+{\em master} & Whether this server is a master (default\+: true) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classRedisServer_a88c0f3a1850743a315e0458506e01ab2}\label{classRedisServer_a88c0f3a1850743a315e0458506e01ab2} 
+\index{RedisServer@{RedisServer}!````~RedisServer@{\texorpdfstring{$\sim$}{\string~}RedisServer}}
+\index{````~RedisServer@{\texorpdfstring{$\sim$}{\string~}RedisServer}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}RedisServer()}{\string~RedisServer()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Redis\+Server\+::\texorpdfstring{$\sim$}{\string~}\+Redis\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{classRedisServer_ad09f72e19295242c1efa521c92858d9f}\label{classRedisServer_ad09f72e19295242c1efa521c92858d9f} 
+\index{RedisServer@{RedisServer}!RedisServer@{RedisServer}}
+\index{RedisServer@{RedisServer}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{RedisServer()}{RedisServer()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Redis\+Server\+::\+Redis\+Server (\begin{DoxyParamCaption}\item[{int}]{port = {\ttfamily 9001},  }\item[{int}]{max\+\_\+threads = {\ttfamily 100} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor that initializes the server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & Port number to listen on (default\+: 9001) \\
+\hline
+{\em max\+\_\+threads} & Maximum number of concurrent threads (default\+: 100)\\
+\hline
+\end{DoxyParams}
+Creates a socket, binds it to the specified port, and prepares to accept connections. \Hypertarget{classRedisServer_a88c0f3a1850743a315e0458506e01ab2}\label{classRedisServer_a88c0f3a1850743a315e0458506e01ab2} 
+\index{RedisServer@{RedisServer}!````~RedisServer@{\texorpdfstring{$\sim$}{\string~}RedisServer}}
+\index{````~RedisServer@{\texorpdfstring{$\sim$}{\string~}RedisServer}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}RedisServer()}{\string~RedisServer()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Redis\+Server\+::\texorpdfstring{$\sim$}{\string~}\+Redis\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Destructor that cleans up resources. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRedisServer_a12edc31f03b182655478c2149e3a4e05}\label{classRedisServer_a12edc31f03b182655478c2149e3a4e05} 
+\index{RedisServer@{RedisServer}!addSlaveServer@{addSlaveServer}}
+\index{addSlaveServer@{addSlaveServer}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{addSlaveServer()}{addSlaveServer()}}
+{\footnotesize\ttfamily void Redis\+Server\+::add\+Slave\+Server (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{address,  }\item[{int}]{port }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Add a slave server to the master\textquotesingle{}s list. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & IP address of the slave server \\
+\hline
+{\em port} & Port number of the slave server \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classRedisServer_a95d7cdaea5cab2de041067cf323f0541}\label{classRedisServer_a95d7cdaea5cab2de041067cf323f0541} 
+\index{RedisServer@{RedisServer}!connectToServer@{connectToServer}}
+\index{connectToServer@{connectToServer}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{connectToServer()}{connectToServer()}}
+{\footnotesize\ttfamily int Redis\+Server\+::connect\+To\+Server (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{address,  }\item[{int}]{port }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Connect to a remote server (slave or master) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & IP address of the remote server \\
+\hline
+{\em port} & Port number of the remote server \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Socket file descriptor or -\/1 on failure 
+\end{DoxyReturn}
+\Hypertarget{classRedisServer_a38497a88d0d34f36602212692b5ab45c}\label{classRedisServer_a38497a88d0d34f36602212692b5ab45c} 
+\index{RedisServer@{RedisServer}!findHealthySlave@{findHealthySlave}}
+\index{findHealthySlave@{findHealthySlave}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{findHealthySlave()}{findHealthySlave()}}
+{\footnotesize\ttfamily size\+\_\+t Redis\+Server\+::find\+Healthy\+Slave (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Find a healthy slave server for load balancing. 
+
+\begin{DoxyReturn}{Returns}
+Index of a healthy slave or SIZE\+\_\+\+MAX if none available 
+\end{DoxyReturn}
+\Hypertarget{classRedisServer_a7372a93d626d9716f0f5e8e7ab7146d5}\label{classRedisServer_a7372a93d626d9716f0f5e8e7ab7146d5} 
+\index{RedisServer@{RedisServer}!forwardToSlave@{forwardToSlave}}
+\index{forwardToSlave@{forwardToSlave}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{forwardToSlave()}{forwardToSlave()}}
+{\footnotesize\ttfamily bool Redis\+Server\+::forward\+To\+Slave (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{raw\+\_\+message,  }\item[{int}]{client\+\_\+fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Forward a request to a slave server. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em raw\+\_\+message} & The raw message to forward \\
+\hline
+{\em client\+\_\+fd} & The client socket to send the response back to \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if successfully forwarded, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{classRedisServer_a46319d6434609cf83613d88c6b27422a}\label{classRedisServer_a46319d6434609cf83613d88c6b27422a} 
+\index{RedisServer@{RedisServer}!handleClient@{handleClient}}
+\index{handleClient@{handleClient}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{handleClient()}{handleClient()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Redis\+Server\+::handle\+Client (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Handle communication with a connected client. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & The client socket file descriptor \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classRedisServer_a46319d6434609cf83613d88c6b27422a}\label{classRedisServer_a46319d6434609cf83613d88c6b27422a} 
+\index{RedisServer@{RedisServer}!handleClient@{handleClient}}
+\index{handleClient@{handleClient}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{handleClient()}{handleClient()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Redis\+Server\+::handle\+Client (\begin{DoxyParamCaption}\item[{int}]{client\+\_\+fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Handle communication with a connected client. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em client\+\_\+fd} & The client socket file descriptor\\
+\hline
+\end{DoxyParams}
+Reads messages from the client, processes them, and sends responses. \Hypertarget{classRedisServer_ad359deda9e3981aa5d924c67fbc1b354}\label{classRedisServer_ad359deda9e3981aa5d924c67fbc1b354} 
+\index{RedisServer@{RedisServer}!isSlaveHealthy@{isSlaveHealthy}}
+\index{isSlaveHealthy@{isSlaveHealthy}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{isSlaveHealthy()}{isSlaveHealthy()}}
+{\footnotesize\ttfamily bool Redis\+Server\+::is\+Slave\+Healthy (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{index }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Check if a slave server is healthy and responsive. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em index} & Index of the slave server in the slave\+\_\+servers vector \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the slave is healthy, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{classRedisServer_ac82dbf36e036a4fa95ee0e3aa9e75814}\label{classRedisServer_ac82dbf36e036a4fa95ee0e3aa9e75814} 
+\index{RedisServer@{RedisServer}!processMessage@{processMessage}}
+\index{processMessage@{processMessage}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{processMessage()}{processMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Redis\+Server\+::process\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{raw\+\_\+message,  }\item[{int}]{client\+\_\+fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Process a client message according to the RESP protocol. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em raw\+\_\+message} & The raw message received from the client \\
+\hline
+{\em client\+\_\+fd} & The client socket file descriptor \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classRedisServer_ac82dbf36e036a4fa95ee0e3aa9e75814}\label{classRedisServer_ac82dbf36e036a4fa95ee0e3aa9e75814} 
+\index{RedisServer@{RedisServer}!processMessage@{processMessage}}
+\index{processMessage@{processMessage}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{processMessage()}{processMessage()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Redis\+Server\+::process\+Message (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{raw\+\_\+message,  }\item[{int}]{client\+\_\+fd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Process a client message according to the RESP protocol. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em raw\+\_\+message} & The raw message received from the client \\
+\hline
+{\em client\+\_\+fd} & The client socket file descriptor \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classRedisServer_a11e5dd57491f68519d60ad49e31328bd}\label{classRedisServer_a11e5dd57491f68519d60ad49e31328bd} 
+\index{RedisServer@{RedisServer}!replicateToSlaves@{replicateToSlaves}}
+\index{replicateToSlaves@{replicateToSlaves}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{replicateToSlaves()}{replicateToSlaves()}}
+{\footnotesize\ttfamily void Redis\+Server\+::replicate\+To\+Slaves (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{command }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}}
+
+
+
+Replicate a write command to all slave servers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em command} & The command to replicate \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classRedisServer_af981270b5de172dda19e0e9c1564576a}\label{classRedisServer_af981270b5de172dda19e0e9c1564576a} 
+\index{RedisServer@{RedisServer}!setMasterServer@{setMasterServer}}
+\index{setMasterServer@{setMasterServer}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{setMasterServer()}{setMasterServer()}}
+{\footnotesize\ttfamily void Redis\+Server\+::set\+Master\+Server (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{address,  }\item[{int}]{port }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Set the master server for a slave. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em address} & IP address of the master server \\
+\hline
+{\em port} & Port number of the master server \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classRedisServer_a0294432f08add5f0815a2d6e05f37f3f}\label{classRedisServer_a0294432f08add5f0815a2d6e05f37f3f} 
+\index{RedisServer@{RedisServer}!start@{start}}
+\index{start@{start}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Redis\+Server\+::start (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Start the server and begin accepting connections. 
+
+\Hypertarget{classRedisServer_a0294432f08add5f0815a2d6e05f37f3f}\label{classRedisServer_a0294432f08add5f0815a2d6e05f37f3f} 
+\index{RedisServer@{RedisServer}!start@{start}}
+\index{start@{start}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{start()}{start()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Redis\+Server\+::start (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Start the server and begin accepting connections. 
+
+Enters a loop that accepts client connections and dispatches them to the thread pool for handling. \Hypertarget{classRedisServer_ac105e9f599a7601e6b720eff4dacbe71}\label{classRedisServer_ac105e9f599a7601e6b720eff4dacbe71} 
+\index{RedisServer@{RedisServer}!stop@{stop}}
+\index{stop@{stop}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{stop()}{stop()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Redis\+Server\+::stop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Stop the server gracefully and persist data. 
+
+\Hypertarget{classRedisServer_ac105e9f599a7601e6b720eff4dacbe71}\label{classRedisServer_ac105e9f599a7601e6b720eff4dacbe71} 
+\index{RedisServer@{RedisServer}!stop@{stop}}
+\index{stop@{stop}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{stop()}{stop()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Redis\+Server\+::stop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Stop the server gracefully. 
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classRedisServer_afc2b7b291139c8e32c0b1d2bf2320314}\label{classRedisServer_afc2b7b291139c8e32c0b1d2bf2320314} 
+\index{RedisServer@{RedisServer}!current\_slave@{current\_slave}}
+\index{current\_slave@{current\_slave}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{current\_slave}{current\_slave}}
+{\footnotesize\ttfamily std\+::atomic$<$size\+\_\+t$>$ Redis\+Server\+::current\+\_\+slave \{0\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classRedisServer_a753c02a3cd567a0dbcb665bd8ca12d76}\label{classRedisServer_a753c02a3cd567a0dbcb665bd8ca12d76} 
+\index{RedisServer@{RedisServer}!db@{db}}
+\index{db@{db}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{db}{db}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classBlinkDB}{Blink\+DB}} Redis\+Server\+::db\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classRedisServer_a4fbb5ceec73f82601df821d9f1397b64}\label{classRedisServer_a4fbb5ceec73f82601df821d9f1397b64} 
+\index{RedisServer@{RedisServer}!is\_master@{is\_master}}
+\index{is\_master@{is\_master}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{is\_master}{is\_master}}
+{\footnotesize\ttfamily bool Redis\+Server\+::is\+\_\+master = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classRedisServer_ab0bd4855459202d50f43df24e4efd344}\label{classRedisServer_ab0bd4855459202d50f43df24e4efd344} 
+\index{RedisServer@{RedisServer}!is\_running@{is\_running}}
+\index{is\_running@{is\_running}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{is\_running}{is\_running}}
+{\footnotesize\ttfamily std\+::atomic$<$ bool $>$ Redis\+Server\+::is\+\_\+running \{true\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classRedisServer_afb0266d4c0c1cfbf007ab08f60070c39}\label{classRedisServer_afb0266d4c0c1cfbf007ab08f60070c39} 
+\index{RedisServer@{RedisServer}!last\_health\_check@{last\_health\_check}}
+\index{last\_health\_check@{last\_health\_check}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{last\_health\_check}{last\_health\_check}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$size\+\_\+t, std\+::chrono\+::time\+\_\+point$<$std\+::chrono\+::steady\+\_\+clock$>$ $>$ Redis\+Server\+::last\+\_\+health\+\_\+check\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classRedisServer_a47f30aff96234db81cae567b42ba5cdc}\label{classRedisServer_a47f30aff96234db81cae567b42ba5cdc} 
+\index{RedisServer@{RedisServer}!master\_address@{master\_address}}
+\index{master\_address@{master\_address}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{master\_address}{master\_address}}
+{\footnotesize\ttfamily std\+::string Redis\+Server\+::master\+\_\+address\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classRedisServer_a32bbadcca6cb1164b221008b70f79b02}\label{classRedisServer_a32bbadcca6cb1164b221008b70f79b02} 
+\index{RedisServer@{RedisServer}!master\_port@{master\_port}}
+\index{master\_port@{master\_port}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{master\_port}{master\_port}}
+{\footnotesize\ttfamily int Redis\+Server\+::master\+\_\+port\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classRedisServer_a6cd8f729365c90d458e4113d8c249e71}\label{classRedisServer_a6cd8f729365c90d458e4113d8c249e71} 
+\index{RedisServer@{RedisServer}!server\_fd@{server\_fd}}
+\index{server\_fd@{server\_fd}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{server\_fd}{server\_fd}}
+{\footnotesize\ttfamily int Redis\+Server\+::server\+\_\+fd\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classRedisServer_a38d12a03a6f207eb7ff37dff02efe147}\label{classRedisServer_a38d12a03a6f207eb7ff37dff02efe147} 
+\index{RedisServer@{RedisServer}!slave\_servers@{slave\_servers}}
+\index{slave\_servers@{slave\_servers}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{slave\_servers}{slave\_servers}}
+{\footnotesize\ttfamily std\+::vector$<$std\+::string$>$ Redis\+Server\+::slave\+\_\+servers\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classRedisServer_acd177aa70d8f1f7e9c22c2bb95cfffca}\label{classRedisServer_acd177aa70d8f1f7e9c22c2bb95cfffca} 
+\index{RedisServer@{RedisServer}!thread\_pool@{thread\_pool}}
+\index{thread\_pool@{thread\_pool}!RedisServer@{RedisServer}}
+\doxysubsubsection{\texorpdfstring{thread\_pool}{thread\_pool}}
+{\footnotesize\ttfamily std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classThreadPool}{Thread\+Pool}} $>$ Redis\+Server\+::thread\+\_\+pool\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Multiserver_8cpp}{Multiserver.\+cpp}}\item 
+src/\mbox{\hyperlink{server_8cpp}{server.\+cpp}}\end{DoxyCompactItemize}

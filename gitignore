@@ -1,0 +1,26 @@
+# Build artifacts
+*.o
+*.out
+*.a
+*.so
+*.exe
+
+# Binaries
+blinkdb
+blinkdb_server
+Multiserver
+benchmark
+
+# Makefile intermediate files
+*.d
+
+# Logs
+*.log
+
+# Snapshots / persistence files
+*.snapshot
+*.db
+
+# OS-specific
+.DS_Store
+Thumbs.db

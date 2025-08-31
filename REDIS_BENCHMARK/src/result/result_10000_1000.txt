@@ -1,0 +1,60 @@
+SET: 0.00SET: 0.00SET: 0.00SET: 0.00SET: 0.00SET: 0.00SET: 3000.00SET: 14400.00SET: 17200.00SET: 19000.00====== SET ======
+  10000 requests completed in 0.26 seconds
+  1000 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 900 1 300 10 60 10000
+  host configuration "appendonly": no
+  multi-thread: yes
+  threads: 10
+
+0.01% <= 2 milliseconds
+0.24% <= 3 milliseconds
+0.99% <= 4 milliseconds
+1.95% <= 5 milliseconds
+2.14% <= 7 milliseconds
+2.75% <= 8 milliseconds
+70.00% <= 9 milliseconds
+88.72% <= 10 milliseconds
+92.58% <= 11 milliseconds
+93.25% <= 12 milliseconds
+94.12% <= 13 milliseconds
+96.80% <= 14 milliseconds
+97.71% <= 15 milliseconds
+98.57% <= 16 milliseconds
+99.52% <= 17 milliseconds
+99.63% <= 18 milliseconds
+100.00% <= 18 milliseconds
+39062.50 requests per second
+
+GET: 0.00GET: 0.00GET: 0.00GET: 0.00GET: 1666.67GET: 7666.67GET: 10333.33GET: 25000.00GET: 25166.67GET: 27833.33====== GET ======
+  10000 requests completed in 0.26 seconds
+  1000 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 900 1 300 10 60 10000
+  host configuration "appendonly": no
+  multi-thread: yes
+  threads: 10
+
+0.01% <= 1 milliseconds
+0.02% <= 2 milliseconds
+0.65% <= 3 milliseconds
+1.04% <= 4 milliseconds
+1.71% <= 5 milliseconds
+2.74% <= 6 milliseconds
+3.40% <= 7 milliseconds
+7.76% <= 8 milliseconds
+83.51% <= 9 milliseconds
+93.34% <= 10 milliseconds
+94.20% <= 11 milliseconds
+95.82% <= 12 milliseconds
+97.36% <= 13 milliseconds
+98.49% <= 14 milliseconds
+99.35% <= 15 milliseconds
+99.58% <= 16 milliseconds
+99.97% <= 17 milliseconds
+100.00% <= 17 milliseconds
+38910.51 requests per second
+
+

@@ -1,0 +1,165 @@
+\doxysection{Thread\+Pool Class Reference}
+\hypertarget{classThreadPool}{}\label{classThreadPool}\index{ThreadPool@{ThreadPool}}
+
+
+Thread pool for handling concurrent client connections.  
+
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classThreadPool_ac34e07f77d584967ddbcff7b9cc89ebb}{Thread\+Pool}} (size\+\_\+t threads)
+\begin{DoxyCompactList}\small\item\em Constructor that initializes the thread pool. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classThreadPool_a6171cb42d1c705ef840be91fda91c8bc}{enqueue}} (std\+::function$<$ void()$>$ task)
+\begin{DoxyCompactList}\small\item\em Add a task to the thread pool queue. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classThreadPool_a44d3d2ab618970605e684efc216655eb}{\texorpdfstring{$\sim$}{\string~}\+Thread\+Pool}} ()
+\begin{DoxyCompactList}\small\item\em Destructor that ensures all threads are properly joined. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classThreadPool_ac34e07f77d584967ddbcff7b9cc89ebb}{Thread\+Pool}} (size\+\_\+t threads)
+\begin{DoxyCompactList}\small\item\em Constructor that initializes the thread pool. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classThreadPool_a6171cb42d1c705ef840be91fda91c8bc}{enqueue}} (std\+::function$<$ void()$>$ task)
+\begin{DoxyCompactList}\small\item\em Add a task to the thread pool queue. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classThreadPool_a44d3d2ab618970605e684efc216655eb}{\texorpdfstring{$\sim$}{\string~}\+Thread\+Pool}} ()
+\begin{DoxyCompactList}\small\item\em Destructor that ensures all threads are properly joined. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ std\+::thread $>$ \mbox{\hyperlink{classThreadPool_a13013ce9d3f75575182ec45fdd7f07f8}{workers}}
+\item 
+std\+::queue$<$ std\+::function$<$ void()$>$ $>$ \mbox{\hyperlink{classThreadPool_a0bf55fca9f02e11d0eb8c36af5462f56}{tasks}}
+\item 
+std\+::mutex \mbox{\hyperlink{classThreadPool_adf76c928f148e8fdcd7e34c2bbaa97e3}{queue\+\_\+mutex}}
+\item 
+std\+::condition\+\_\+variable \mbox{\hyperlink{classThreadPool_a6dd0c005d9bc726e976def8d6ac2d2a7}{condition}}
+\item 
+std\+::atomic$<$ bool $>$ \mbox{\hyperlink{classThreadPool_a03a6afea32b0839a45dbbf5ddc0a023b}{stop}} \{false\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Thread pool for handling concurrent client connections. 
+
+Manages a pool of worker threads that process client requests concurrently. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classThreadPool_ac34e07f77d584967ddbcff7b9cc89ebb}\label{classThreadPool_ac34e07f77d584967ddbcff7b9cc89ebb} 
+\index{ThreadPool@{ThreadPool}!ThreadPool@{ThreadPool}}
+\index{ThreadPool@{ThreadPool}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{ThreadPool()}{ThreadPool()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Thread\+Pool\+::\+Thread\+Pool (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{threads }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor that initializes the thread pool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em threads} & Number of worker threads to create \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classThreadPool_a44d3d2ab618970605e684efc216655eb}\label{classThreadPool_a44d3d2ab618970605e684efc216655eb} 
+\index{ThreadPool@{ThreadPool}!````~ThreadPool@{\texorpdfstring{$\sim$}{\string~}ThreadPool}}
+\index{````~ThreadPool@{\texorpdfstring{$\sim$}{\string~}ThreadPool}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}ThreadPool()}{\string~ThreadPool()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Thread\+Pool\+::\texorpdfstring{$\sim$}{\string~}\+Thread\+Pool (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Destructor that ensures all threads are properly joined. 
+
+\Hypertarget{classThreadPool_ac34e07f77d584967ddbcff7b9cc89ebb}\label{classThreadPool_ac34e07f77d584967ddbcff7b9cc89ebb} 
+\index{ThreadPool@{ThreadPool}!ThreadPool@{ThreadPool}}
+\index{ThreadPool@{ThreadPool}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{ThreadPool()}{ThreadPool()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Thread\+Pool\+::\+Thread\+Pool (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{threads }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Constructor that initializes the thread pool. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em threads} & Number of worker threads to create \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classThreadPool_a44d3d2ab618970605e684efc216655eb}\label{classThreadPool_a44d3d2ab618970605e684efc216655eb} 
+\index{ThreadPool@{ThreadPool}!````~ThreadPool@{\texorpdfstring{$\sim$}{\string~}ThreadPool}}
+\index{````~ThreadPool@{\texorpdfstring{$\sim$}{\string~}ThreadPool}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}ThreadPool()}{\string~ThreadPool()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Thread\+Pool\+::\texorpdfstring{$\sim$}{\string~}\+Thread\+Pool (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Destructor that ensures all threads are properly joined. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classThreadPool_a6171cb42d1c705ef840be91fda91c8bc}\label{classThreadPool_a6171cb42d1c705ef840be91fda91c8bc} 
+\index{ThreadPool@{ThreadPool}!enqueue@{enqueue}}
+\index{enqueue@{enqueue}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{enqueue()}{enqueue()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Thread\+Pool\+::enqueue (\begin{DoxyParamCaption}\item[{std\+::function$<$ void()$>$}]{task }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Add a task to the thread pool queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em task} & Function to be executed by a worker thread \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classThreadPool_a6171cb42d1c705ef840be91fda91c8bc}\label{classThreadPool_a6171cb42d1c705ef840be91fda91c8bc} 
+\index{ThreadPool@{ThreadPool}!enqueue@{enqueue}}
+\index{enqueue@{enqueue}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{enqueue()}{enqueue()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Thread\+Pool\+::enqueue (\begin{DoxyParamCaption}\item[{std\+::function$<$ void()$>$}]{task }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Add a task to the thread pool queue. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em task} & Function to be executed by a worker thread \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classThreadPool_a6dd0c005d9bc726e976def8d6ac2d2a7}\label{classThreadPool_a6dd0c005d9bc726e976def8d6ac2d2a7} 
+\index{ThreadPool@{ThreadPool}!condition@{condition}}
+\index{condition@{condition}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{condition}{condition}}
+{\footnotesize\ttfamily std\+::condition\+\_\+variable Thread\+Pool\+::condition\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classThreadPool_adf76c928f148e8fdcd7e34c2bbaa97e3}\label{classThreadPool_adf76c928f148e8fdcd7e34c2bbaa97e3} 
+\index{ThreadPool@{ThreadPool}!queue\_mutex@{queue\_mutex}}
+\index{queue\_mutex@{queue\_mutex}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{queue\_mutex}{queue\_mutex}}
+{\footnotesize\ttfamily std\+::mutex Thread\+Pool\+::queue\+\_\+mutex\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classThreadPool_a03a6afea32b0839a45dbbf5ddc0a023b}\label{classThreadPool_a03a6afea32b0839a45dbbf5ddc0a023b} 
+\index{ThreadPool@{ThreadPool}!stop@{stop}}
+\index{stop@{stop}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{stop}{stop}}
+{\footnotesize\ttfamily std\+::atomic$<$ bool $>$ Thread\+Pool\+::stop \{false\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classThreadPool_a0bf55fca9f02e11d0eb8c36af5462f56}\label{classThreadPool_a0bf55fca9f02e11d0eb8c36af5462f56} 
+\index{ThreadPool@{ThreadPool}!tasks@{tasks}}
+\index{tasks@{tasks}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{tasks}{tasks}}
+{\footnotesize\ttfamily std\+::queue$<$ std\+::function$<$ void()$>$ $>$ Thread\+Pool\+::tasks\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classThreadPool_a13013ce9d3f75575182ec45fdd7f07f8}\label{classThreadPool_a13013ce9d3f75575182ec45fdd7f07f8} 
+\index{ThreadPool@{ThreadPool}!workers@{workers}}
+\index{workers@{workers}!ThreadPool@{ThreadPool}}
+\doxysubsubsection{\texorpdfstring{workers}{workers}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::thread $>$ Thread\+Pool\+::workers\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Multiserver_8cpp}{Multiserver.\+cpp}}\item 
+src/\mbox{\hyperlink{server_8cpp}{server.\+cpp}}\end{DoxyCompactItemize}

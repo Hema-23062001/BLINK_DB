@@ -1,0 +1,67 @@
+SET: 0.00SET: 0.00SET: 0.00SET: 0.00SET: 0.00SET: 0.00SET: 0.00SET: 14600.00SET: 14600.00SET: 14600.00SET: 112525.70SET: 112537.55SET: 112545.46SET: 112283.46SET: 112283.46SET: 112283.46SET: 112283.46SET: 111843.14SET: 111843.14SET: 111843.14SET: 108268.38SET: 108268.38SET: 108268.38SET: 108212.30SET: 108218.25SET: 108224.20SET: 108232.14SET: 108146.54SET: 108146.54SET: 108174.26SET: 112079.68SET: 112079.68SET: 112079.68SET: 111931.03SET: 111931.03SET: 111931.03SET: 111931.03SET: 111782.78SET: 111782.78SET: 111782.78====== SET ======
+  100000 requests completed in 1.00 seconds
+  1000 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 900 1 300 10 60 10000
+  host configuration "appendonly": no
+  multi-thread: yes
+  threads: 10
+
+0.00% <= 2 milliseconds
+0.03% <= 3 milliseconds
+0.07% <= 4 milliseconds
+0.15% <= 5 milliseconds
+0.24% <= 6 milliseconds
+0.33% <= 7 milliseconds
+0.83% <= 8 milliseconds
+83.42% <= 9 milliseconds
+89.99% <= 10 milliseconds
+94.49% <= 11 milliseconds
+98.20% <= 12 milliseconds
+99.63% <= 13 milliseconds
+99.71% <= 14 milliseconds
+99.72% <= 16 milliseconds
+99.83% <= 17 milliseconds
+99.96% <= 18 milliseconds
+99.97% <= 19 milliseconds
+99.98% <= 20 milliseconds
+99.99% <= 22 milliseconds
+100.00% <= 23 milliseconds
+100.00% <= 24 milliseconds
+100.00% <= 24 milliseconds
+99502.48 requests per second
+
+GET: 0.00GET: 0.00GET: 0.00GET: 0.00GET: 0.00GET: 11666.67GET: 0.00GET: 18000.00GET: 22000.00GET: 22000.00GET: 115612.65GET: 115612.65GET: 115612.65GET: 115612.65GET: 115612.65GET: 115612.65GET: 115612.65GET: 114854.91GET: 114917.96GET: 115007.80GET: 118729.62GET: 118731.60GET: 118729.62GET: 118733.59GET: 118737.57GET: 118739.55GET: 118735.58GET: 119099.01GET: 118863.64GET: 118863.64GET: 120718.45GET: 120719.78GET: 120721.11GET: 120718.45GET: 120719.78GET: 120722.44GET: 120723.77GET: 120421.96GET: 120424.61GET: 120425.93====== GET ======
+  100000 requests completed in 1.01 seconds
+  1000 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 900 1 300 10 60 10000
+  host configuration "appendonly": no
+  multi-thread: yes
+  threads: 10
+
+0.00% <= 2 milliseconds
+0.06% <= 3 milliseconds
+0.11% <= 4 milliseconds
+0.16% <= 5 milliseconds
+0.23% <= 6 milliseconds
+0.31% <= 7 milliseconds
+45.69% <= 8 milliseconds
+97.35% <= 9 milliseconds
+98.61% <= 10 milliseconds
+98.89% <= 11 milliseconds
+98.97% <= 12 milliseconds
+99.03% <= 13 milliseconds
+99.18% <= 14 milliseconds
+99.38% <= 15 milliseconds
+99.62% <= 16 milliseconds
+99.85% <= 17 milliseconds
+99.96% <= 18 milliseconds
+99.96% <= 19 milliseconds
+99.98% <= 20 milliseconds
+100.00% <= 20 milliseconds
+99304.87 requests per second
+
+

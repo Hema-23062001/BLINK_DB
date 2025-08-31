@@ -1,0 +1,129 @@
+\doxysection{src/\+Multiserver.cpp File Reference}
+\hypertarget{Multiserver_8cpp}{}\label{Multiserver_8cpp}\index{src/Multiserver.cpp@{src/Multiserver.cpp}}
+
+
+Redis-\/compatible server with master-\/slave replication support.  
+
+
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \#include $<$queue$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include $<$condition\+\_\+variable$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include $<$atomic$>$}\newline
+{\ttfamily \#include $<$signal.\+h$>$}\newline
+{\ttfamily \#include $<$sys/socket.\+h$>$}\newline
+{\ttfamily \#include $<$netinet/in.\+h$>$}\newline
+{\ttfamily \#include $<$arpa/inet.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$cctype$>$}\newline
+{\ttfamily \#include $<$cstring$>$}\newline
+{\ttfamily \#include $<$fstream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$list$>$}\newline
+{\ttfamily \#include "{}blinkdb.\+h"{}}\newline
+Include dependency graph for Multiserver.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classLogger}{Logger}}
+\begin{DoxyCompactList}\small\item\em Utility class for logging messages. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classRESPParser}{RESPParser}}
+\begin{DoxyCompactList}\small\item\em Parser for Redis RESP (REdis Serialization Protocol) messages. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classThreadPool}{Thread\+Pool}}
+\begin{DoxyCompactList}\small\item\em Thread pool for handling concurrent client connections. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classRedisServer}{Redis\+Server}}
+\begin{DoxyCompactList}\small\item\em Redis-\/compatible server with master-\/slave replication support. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{Multiserver_8cpp_af675374954cdabdf63d036fe3c12d348}{signal\+\_\+handler}} (int signum)
+\begin{DoxyCompactList}\small\item\em Signal handler function for graceful shutdown. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{Multiserver_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Main function to start the server with master-\/slave support. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classRedisServer}{Redis\+Server}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{Multiserver_8cpp_ac1d4146bc657f32ba7c28b8ff4908f56}{server\+\_\+instance}} = nullptr
+\begin{DoxyCompactList}\small\item\em Global pointer to the server instance for signal handling. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Redis-\/compatible server with master-\/slave replication support. 
+
+\begin{DoxyAuthor}{Author}
+Hema R 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+March 31, 2025 
+\end{DoxyDate}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{Multiserver_8cpp_a0ddf1224851353fc92bfbff6f499fa97}\label{Multiserver_8cpp_a0ddf1224851353fc92bfbff6f499fa97} 
+\index{Multiserver.cpp@{Multiserver.cpp}!main@{main}}
+\index{main@{main}!Multiserver.cpp@{Multiserver.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}}]{argv\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Main function to start the server with master-\/slave support. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & Number of command-\/line arguments \\
+\hline
+{\em argv} & Array of command-\/line arguments \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on successful execution, 1 on error
+\end{DoxyReturn}
+Parses command-\/line arguments to configure the server mode and starts the server with the specified configuration. Supported arguments\+:
+\begin{DoxyItemize}
+\item --port $<$port$>$\+: Specify the port to listen on
+\item --slave\+: Run in slave mode instead of master mode
+\item --master-\/address $<$address$>$\+: Specify master server address (for slave mode)
+\item --master-\/port $<$port$>$\+: Specify master server port (for slave mode)
+\item --add-\/slave $<$address$>$ $<$port$>$\+: Add a slave server (for master mode) 
+\end{DoxyItemize}\Hypertarget{Multiserver_8cpp_af675374954cdabdf63d036fe3c12d348}\label{Multiserver_8cpp_af675374954cdabdf63d036fe3c12d348} 
+\index{Multiserver.cpp@{Multiserver.cpp}!signal\_handler@{signal\_handler}}
+\index{signal\_handler@{signal\_handler}!Multiserver.cpp@{Multiserver.cpp}}
+\doxysubsubsection{\texorpdfstring{signal\_handler()}{signal\_handler()}}
+{\footnotesize\ttfamily void signal\+\_\+handler (\begin{DoxyParamCaption}\item[{int}]{signum }\end{DoxyParamCaption})}
+
+
+
+Signal handler function for graceful shutdown. 
+
+Signal handler function implementation.
+
+
+\begin{DoxyParams}{Parameters}
+{\em signum} & The signal number received\\
+\hline
+{\em signum} & The signal number received\\
+\hline
+\end{DoxyParams}
+Stops the server gracefully when a termination signal is received. 
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{Multiserver_8cpp_ac1d4146bc657f32ba7c28b8ff4908f56}\label{Multiserver_8cpp_ac1d4146bc657f32ba7c28b8ff4908f56} 
+\index{Multiserver.cpp@{Multiserver.cpp}!server\_instance@{server\_instance}}
+\index{server\_instance@{server\_instance}!Multiserver.cpp@{Multiserver.cpp}}
+\doxysubsubsection{\texorpdfstring{server\_instance}{server\_instance}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classRedisServer}{Redis\+Server}}\texorpdfstring{$\ast$}{*} server\+\_\+instance = nullptr}
+
+
+
+Global pointer to the server instance for signal handling. 
+

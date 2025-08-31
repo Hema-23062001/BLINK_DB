@@ -1,0 +1,75 @@
+\doxysection{src/server.cpp File Reference}
+\hypertarget{server_8cpp}{}\label{server_8cpp}\index{src/server.cpp@{src/server.cpp}}
+
+
+Redis-\/compatible server implementation for \doxylink{classBlinkDB}{Blink\+DB}.  
+
+
+{\ttfamily \#include $<$sys/epoll.\+h$>$}\newline
+{\ttfamily \#include $<$sys/socket.\+h$>$}\newline
+{\ttfamily \#include $<$netinet/in.\+h$>$}\newline
+{\ttfamily \#include $<$arpa/inet.\+h$>$}\newline
+{\ttfamily \#include $<$unistd.\+h$>$}\newline
+{\ttfamily \#include $<$fcntl.\+h$>$}\newline
+{\ttfamily \#include $<$cstring$>$}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$sstream$>$}\newline
+{\ttfamily \#include $<$algorithm$>$}\newline
+{\ttfamily \#include $<$cctype$>$}\newline
+{\ttfamily \#include $<$vector$>$}\newline
+{\ttfamily \#include $<$stdexcept$>$}\newline
+{\ttfamily \#include $<$thread$>$}\newline
+{\ttfamily \#include $<$mutex$>$}\newline
+{\ttfamily \#include $<$atomic$>$}\newline
+{\ttfamily \#include $<$condition\+\_\+variable$>$}\newline
+{\ttfamily \#include $<$queue$>$}\newline
+{\ttfamily \#include $<$memory$>$}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include $<$functional$>$}\newline
+{\ttfamily \#include "{}blinkdb.\+h"{}}\newline
+Include dependency graph for server.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classLogger}{Logger}}
+\begin{DoxyCompactList}\small\item\em Utility class for logging messages. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classRESPParser}{RESPParser}}
+\begin{DoxyCompactList}\small\item\em Parser for Redis RESP (REdis Serialization Protocol) messages. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classThreadPool}{Thread\+Pool}}
+\begin{DoxyCompactList}\small\item\em Thread pool for handling concurrent client connections. \end{DoxyCompactList}\item 
+class \mbox{\hyperlink{classRedisServer}{Redis\+Server}}
+\begin{DoxyCompactList}\small\item\em Redis-\/compatible server with master-\/slave replication support. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{server_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
+\begin{DoxyCompactList}\small\item\em Main function to start the server. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Redis-\/compatible server implementation for \doxylink{classBlinkDB}{Blink\+DB}. 
+
+\begin{DoxyAuthor}{Author}
+Hema R 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+March 31, 2025 
+\end{DoxyDate}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{server_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4}\label{server_8cpp_ae66f6b31b5ad750f1fe042a706a4e3d4} 
+\index{server.cpp@{server.cpp}!main@{main}}
+\index{main@{main}!server.cpp@{server.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Main function to start the server. 
+
+\begin{DoxyReturn}{Returns}
+0 on successful execution, 1 on error
+\end{DoxyReturn}
+Creates and starts a \doxylink{classRedisServer}{Redis\+Server} instance to handle client connections. 

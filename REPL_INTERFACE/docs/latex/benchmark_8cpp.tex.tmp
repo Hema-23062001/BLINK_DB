@@ -1,0 +1,182 @@
+\doxysection{src/benchmark.cpp File Reference}
+\hypertarget{benchmark_8cpp}{}\label{benchmark_8cpp}\index{src/benchmark.cpp@{src/benchmark.cpp}}
+
+
+Performance benchmarking tool for \doxylink{classBlinkDB}{Blink\+DB}.  
+
+
+{\ttfamily \#include "{}blinkdb.\+h"{}}\newline
+{\ttfamily \#include $<$iostream$>$}\newline
+{\ttfamily \#include $<$chrono$>$}\newline
+{\ttfamily \#include $<$random$>$}\newline
+{\ttfamily \#include $<$string$>$}\newline
+Include dependency graph for benchmark.\+cpp\+:
+% FIG 0
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string \mbox{\hyperlink{benchmark_8cpp_ac29224085f73c4bb8183f780d90caf26}{generate\+Random\+Key}} (std\+::mt19937 \&rng, int max\+\_\+keys)
+\begin{DoxyCompactList}\small\item\em Generates a random key for benchmarking. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{benchmark_8cpp_a3be2dfa6d554a0d50eade3e1139c49a0}{generate\+Random\+Value}} (std\+::mt19937 \&rng)
+\begin{DoxyCompactList}\small\item\em Generates a random value for benchmarking. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{benchmark_8cpp_a62a8cafaad65f44352cccfae73d70a45}{benchmark\+Read\+Heavy}} (\mbox{\hyperlink{classBlinkDB}{Blink\+DB}} \&db)
+\begin{DoxyCompactList}\small\item\em Runs a read-\/heavy workload benchmark (90\% reads, 10\% writes) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{benchmark_8cpp_a70f83fbcadc7a80e246be448e99dd59c}{benchmark\+Write\+Heavy}} (\mbox{\hyperlink{classBlinkDB}{Blink\+DB}} \&db)
+\begin{DoxyCompactList}\small\item\em Runs a write-\/heavy workload benchmark (10\% reads, 90\% writes) \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{benchmark_8cpp_a321c19acaa5a56dbdc10e78242a7dfb3}{benchmark\+Mixed\+Workload}} (\mbox{\hyperlink{classBlinkDB}{Blink\+DB}} \&db)
+\begin{DoxyCompactList}\small\item\em Runs a mixed workload benchmark (60\% reads, 30\% writes, 10\% deletes) \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{benchmark_8cpp_a0ddf1224851353fc92bfbff6f499fa97}{main}} (int argc, char \texorpdfstring{$\ast$}{*}argv\mbox{[}$\,$\mbox{]})
+\begin{DoxyCompactList}\small\item\em Main function that runs the benchmarks. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const int \mbox{\hyperlink{benchmark_8cpp_a2ce382d78e4e3fd1314502607ea537b0}{NUM\+\_\+\+QUERIES}} = 10000
+\begin{DoxyCompactList}\small\item\em Number of operations to perform in each benchmark. \end{DoxyCompactList}\item 
+const int \mbox{\hyperlink{benchmark_8cpp_a872c8b81f62c5a5afb73ba8e93422e1c}{NUM\+\_\+\+KEYS}} = 100
+\begin{DoxyCompactList}\small\item\em Number of unique keys to use in benchmarks. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Performance benchmarking tool for \doxylink{classBlinkDB}{Blink\+DB}. 
+
+\begin{DoxyAuthor}{Author}
+Hema R 
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+March 31, 2025 
+\end{DoxyDate}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{benchmark_8cpp_a321c19acaa5a56dbdc10e78242a7dfb3}\label{benchmark_8cpp_a321c19acaa5a56dbdc10e78242a7dfb3} 
+\index{benchmark.cpp@{benchmark.cpp}!benchmarkMixedWorkload@{benchmarkMixedWorkload}}
+\index{benchmarkMixedWorkload@{benchmarkMixedWorkload}!benchmark.cpp@{benchmark.cpp}}
+\doxysubsubsection{\texorpdfstring{benchmarkMixedWorkload()}{benchmarkMixedWorkload()}}
+{\footnotesize\ttfamily void benchmark\+Mixed\+Workload (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classBlinkDB}{Blink\+DB}} \&}]{db }\end{DoxyParamCaption})}
+
+
+
+Runs a mixed workload benchmark (60\% reads, 30\% writes, 10\% deletes) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & Reference to the \doxylink{classBlinkDB}{Blink\+DB} instance\\
+\hline
+\end{DoxyParams}
+This benchmark simulates a balanced workload with 60\% read operations, 30\% write operations, and 10\% delete operations, measuring performance in operations per second. \Hypertarget{benchmark_8cpp_a62a8cafaad65f44352cccfae73d70a45}\label{benchmark_8cpp_a62a8cafaad65f44352cccfae73d70a45} 
+\index{benchmark.cpp@{benchmark.cpp}!benchmarkReadHeavy@{benchmarkReadHeavy}}
+\index{benchmarkReadHeavy@{benchmarkReadHeavy}!benchmark.cpp@{benchmark.cpp}}
+\doxysubsubsection{\texorpdfstring{benchmarkReadHeavy()}{benchmarkReadHeavy()}}
+{\footnotesize\ttfamily void benchmark\+Read\+Heavy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classBlinkDB}{Blink\+DB}} \&}]{db }\end{DoxyParamCaption})}
+
+
+
+Runs a read-\/heavy workload benchmark (90\% reads, 10\% writes) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & Reference to the \doxylink{classBlinkDB}{Blink\+DB} instance\\
+\hline
+\end{DoxyParams}
+This benchmark simulates a read-\/heavy workload with 90\% read operations and 10\% write operations, measuring performance in operations per second. \Hypertarget{benchmark_8cpp_a70f83fbcadc7a80e246be448e99dd59c}\label{benchmark_8cpp_a70f83fbcadc7a80e246be448e99dd59c} 
+\index{benchmark.cpp@{benchmark.cpp}!benchmarkWriteHeavy@{benchmarkWriteHeavy}}
+\index{benchmarkWriteHeavy@{benchmarkWriteHeavy}!benchmark.cpp@{benchmark.cpp}}
+\doxysubsubsection{\texorpdfstring{benchmarkWriteHeavy()}{benchmarkWriteHeavy()}}
+{\footnotesize\ttfamily void benchmark\+Write\+Heavy (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classBlinkDB}{Blink\+DB}} \&}]{db }\end{DoxyParamCaption})}
+
+
+
+Runs a write-\/heavy workload benchmark (10\% reads, 90\% writes) 
+
+
+\begin{DoxyParams}{Parameters}
+{\em db} & Reference to the \doxylink{classBlinkDB}{Blink\+DB} instance\\
+\hline
+\end{DoxyParams}
+This benchmark simulates a write-\/heavy workload with 90\% write operations and 10\% read operations, measuring performance in operations per second. \Hypertarget{benchmark_8cpp_ac29224085f73c4bb8183f780d90caf26}\label{benchmark_8cpp_ac29224085f73c4bb8183f780d90caf26} 
+\index{benchmark.cpp@{benchmark.cpp}!generateRandomKey@{generateRandomKey}}
+\index{generateRandomKey@{generateRandomKey}!benchmark.cpp@{benchmark.cpp}}
+\doxysubsubsection{\texorpdfstring{generateRandomKey()}{generateRandomKey()}}
+{\footnotesize\ttfamily std\+::string generate\+Random\+Key (\begin{DoxyParamCaption}\item[{std\+::mt19937 \&}]{rng,  }\item[{int}]{max\+\_\+keys }\end{DoxyParamCaption})}
+
+
+
+Generates a random key for benchmarking. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rng} & Random number generator \\
+\hline
+{\em max\+\_\+keys} & Maximum number of unique keys \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A randomly generated key 
+\end{DoxyReturn}
+\Hypertarget{benchmark_8cpp_a3be2dfa6d554a0d50eade3e1139c49a0}\label{benchmark_8cpp_a3be2dfa6d554a0d50eade3e1139c49a0} 
+\index{benchmark.cpp@{benchmark.cpp}!generateRandomValue@{generateRandomValue}}
+\index{generateRandomValue@{generateRandomValue}!benchmark.cpp@{benchmark.cpp}}
+\doxysubsubsection{\texorpdfstring{generateRandomValue()}{generateRandomValue()}}
+{\footnotesize\ttfamily std\+::string generate\+Random\+Value (\begin{DoxyParamCaption}\item[{std\+::mt19937 \&}]{rng }\end{DoxyParamCaption})}
+
+
+
+Generates a random value for benchmarking. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rng} & Random number generator \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A randomly generated value 
+\end{DoxyReturn}
+\Hypertarget{benchmark_8cpp_a0ddf1224851353fc92bfbff6f499fa97}\label{benchmark_8cpp_a0ddf1224851353fc92bfbff6f499fa97} 
+\index{benchmark.cpp@{benchmark.cpp}!main@{main}}
+\index{main@{main}!benchmark.cpp@{benchmark.cpp}}
+\doxysubsubsection{\texorpdfstring{main()}{main()}}
+{\footnotesize\ttfamily int main (\begin{DoxyParamCaption}\item[{int}]{argc,  }\item[{char \texorpdfstring{$\ast$}{*}}]{argv\mbox{[}$\,$\mbox{]} }\end{DoxyParamCaption})}
+
+
+
+Main function that runs the benchmarks. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & Number of command-\/line arguments \\
+\hline
+{\em argv} & Array of command-\/line arguments \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on successful execution
+\end{DoxyReturn}
+This function creates a \doxylink{classBlinkDB}{Blink\+DB} instance and runs one or more benchmarks based on the command-\/line argument provided. Valid arguments are\+:
+\begin{DoxyItemize}
+\item "{}read"{}\+: Run only the read-\/heavy benchmark
+\item "{}write"{}\+: Run only the write-\/heavy benchmark
+\item "{}mixed"{} or "{}balanced"{}\+: Run only the mixed workload benchmark
+\item "{}all"{} or no argument\+: Run all three benchmarks 
+\end{DoxyItemize}
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{benchmark_8cpp_a872c8b81f62c5a5afb73ba8e93422e1c}\label{benchmark_8cpp_a872c8b81f62c5a5afb73ba8e93422e1c} 
+\index{benchmark.cpp@{benchmark.cpp}!NUM\_KEYS@{NUM\_KEYS}}
+\index{NUM\_KEYS@{NUM\_KEYS}!benchmark.cpp@{benchmark.cpp}}
+\doxysubsubsection{\texorpdfstring{NUM\_KEYS}{NUM\_KEYS}}
+{\footnotesize\ttfamily const int NUM\+\_\+\+KEYS = 100}
+
+
+
+Number of unique keys to use in benchmarks. 
+
+\Hypertarget{benchmark_8cpp_a2ce382d78e4e3fd1314502607ea537b0}\label{benchmark_8cpp_a2ce382d78e4e3fd1314502607ea537b0} 
+\index{benchmark.cpp@{benchmark.cpp}!NUM\_QUERIES@{NUM\_QUERIES}}
+\index{NUM\_QUERIES@{NUM\_QUERIES}!benchmark.cpp@{benchmark.cpp}}
+\doxysubsubsection{\texorpdfstring{NUM\_QUERIES}{NUM\_QUERIES}}
+{\footnotesize\ttfamily const int NUM\+\_\+\+QUERIES = 10000}
+
+
+
+Number of operations to perform in each benchmark. 
+

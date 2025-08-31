@@ -1,0 +1,49 @@
+SET: -nanSET: -nanSET: -nanSET: infSET: -nanSET: infSET: -nanSET: -nanSET: 5000.00SET: 10000.00====== SET ======
+  10000 requests completed in 0.25 seconds
+  100 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 900 1 300 10 60 10000
+  host configuration "appendonly": no
+  multi-thread: yes
+  threads: 10
+
+0.01% <= 0.3 milliseconds
+0.07% <= 0.4 milliseconds
+2.66% <= 0.5 milliseconds
+44.69% <= 0.6 milliseconds
+84.50% <= 0.7 milliseconds
+87.00% <= 0.8 milliseconds
+89.32% <= 0.9 milliseconds
+89.39% <= 1.0 milliseconds
+89.74% <= 1.1 milliseconds
+91.22% <= 1.2 milliseconds
+93.34% <= 1.3 milliseconds
+98.32% <= 1.4 milliseconds
+98.77% <= 1.5 milliseconds
+99.06% <= 1.6 milliseconds
+99.16% <= 1.7 milliseconds
+99.23% <= 1.8 milliseconds
+99.29% <= 1.9 milliseconds
+99.36% <= 2 milliseconds
+99.97% <= 3 milliseconds
+100.00% <= 3 milliseconds
+39840.64 requests per second
+
+GET: 0.00GET: 0.00GET: 0.00GET: 0.00GET: 2000.00GET: 2000.00GET: 4000.00GET: 20000.00GET: 13000.00GET: 14500.00====== GET ======
+  10000 requests completed in 0.25 seconds
+  100 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 900 1 300 10 60 10000
+  host configuration "appendonly": no
+  multi-thread: yes
+  threads: 10
+
+86.19% <= 1 milliseconds
+99.58% <= 2 milliseconds
+99.99% <= 3 milliseconds
+100.00% <= 3 milliseconds
+39682.54 requests per second
+
+

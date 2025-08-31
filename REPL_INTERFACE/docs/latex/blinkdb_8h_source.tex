@@ -1,0 +1,56 @@
+\doxysection{blinkdb.\+h}
+\hypertarget{blinkdb_8h_source}{}\label{blinkdb_8h_source}\index{src/blinkdb.h@{src/blinkdb.h}}
+\mbox{\hyperlink{blinkdb_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ BLINKDB\_H}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ BLINKDB\_H}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <list>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <shared\_mutex>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBlinkDB}{BlinkDB}}\ \{}
+\DoxyCodeLine{00026\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00029\ \ \ \ \ std::unordered\_map<std::string,\ std::string>\ \mbox{\hyperlink{classBlinkDB_a708df9686c42f87fbdaf44b476ad7315}{store}};}
+\DoxyCodeLine{00030\ \ \ \ \ }
+\DoxyCodeLine{00032\ \ \ \ \ std::list<std::string>\ \mbox{\hyperlink{classBlinkDB_a50c9934dcc56a62dd54c724804f02da3}{lru\_keys}};}
+\DoxyCodeLine{00033\ \ \ \ \ }
+\DoxyCodeLine{00035\ \ \ \ \ std::unordered\_map<std::string,\ std::list<std::string>::iterator>\ \mbox{\hyperlink{classBlinkDB_a13629025b379d8ea4f1c7faf1cf1652d}{lru\_map}};}
+\DoxyCodeLine{00036\ \ \ \ \ }
+\DoxyCodeLine{00038\ \ \ \ \ std::unordered\_map<std::string,\ bool>\ \mbox{\hyperlink{classBlinkDB_a4365ade0091ad75336904cd5cdff971f}{evicted\_keys}};}
+\DoxyCodeLine{00039\ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{mutable}\ std::shared\_mutex\ \mbox{\hyperlink{classBlinkDB_a14f31ceaf09cb4029a3a0612f62e94fe}{db\_mutex}};}
+\DoxyCodeLine{00042\ \ \ \ \ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classBlinkDB_a34d60e561791dc2bc437805d478369bc}{MAX\_CACHE\_SIZE}}\ =\ 10000;}
+\DoxyCodeLine{00045\ \ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{const}\ std::string\ \mbox{\hyperlink{classBlinkDB_abbb5fce57578999cbc37e0634f257956}{PERSISTENCE\_FILE}}\ =\ \textcolor{stringliteral}{"{}blinkdb\_snapshot.txt"{}};}
+\DoxyCodeLine{00048\ \ \ \ \ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classBlinkDB_af9d4ae666fd78d099a491b4f5ae2de70}{dirty}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBlinkDB_a764d8f57d14e4fe08d26a4d12b464897}{loadFromFile}}();}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBlinkDB_a242c99c29d77cfd6060cb3e578c23ccb}{updateLRU}}(\textcolor{keyword}{const}\ std::string\&\ key);}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBlinkDB_a7b376b877afc7b20a412647dcfd8f339}{restoreFromDisk}}(\textcolor{keyword}{const}\ std::string\&\ key);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ }
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00087\ \ \ \ \ \mbox{\hyperlink{classBlinkDB_a69140f26047029abd72d3e3354af0727}{BlinkDB}}();}
+\DoxyCodeLine{00094\ \ \ \ \ \mbox{\hyperlink{classBlinkDB_a2bf225df41dbb50b8c6950cdcecde9ae}{\string~BlinkDB}}();}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBlinkDB_a48fdabd2e183729f2bc6d6262d83379e}{set}}(\textcolor{keyword}{const}\ std::string\&\ key,\ \textcolor{keyword}{const}\ std::string\&\ value);}
+\DoxyCodeLine{00113\ \ \ \ \ std::string\ \mbox{\hyperlink{classBlinkDB_af9a9eae004f2a782e17edd65394d58e6}{get}}(\textcolor{keyword}{const}\ std::string\&\ key);}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classBlinkDB_a518685f4f427530f71e8202f95d85f6c}{del}}(\textcolor{keyword}{const}\ std::string\&\ key);}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{comment}{//\ For\ benchmarking}}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ \mbox{\hyperlink{classBlinkDB_a8f908b81127c036cef7a05ff1a09ed6b}{size}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00139\ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBlinkDB_af24c34dad7e212324f5b1d8cb3b5fb79}{persistToFile}}();}
+\DoxyCodeLine{00140\ \};}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ BLINKDB\_H}}
+
+\end{DoxyCode}

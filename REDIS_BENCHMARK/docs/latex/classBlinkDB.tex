@@ -1,0 +1,352 @@
+\doxysection{Blink\+DB Class Reference}
+\hypertarget{classBlinkDB}{}\label{classBlinkDB}\index{BlinkDB@{BlinkDB}}
+
+
+A high-\/performance in-\/memory key-\/value database with LRU caching.  
+
+
+
+
+{\ttfamily \#include $<$blinkdb.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBlinkDB_a69140f26047029abd72d3e3354af0727}{Blink\+DB}} ()
+\begin{DoxyCompactList}\small\item\em Constructor that initializes the database. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classBlinkDB_a2bf225df41dbb50b8c6950cdcecde9ae}{\texorpdfstring{$\sim$}{\string~}\+Blink\+DB}} ()
+\begin{DoxyCompactList}\small\item\em Destructor that ensures data is persisted. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBlinkDB_a48fdabd2e183729f2bc6d6262d83379e}{set}} (const std\+::string \&key, const std\+::string \&value)
+\begin{DoxyCompactList}\small\item\em Sets a value for the given key. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{classBlinkDB_af9a9eae004f2a782e17edd65394d58e6}{get}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Gets the value associated with a key. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classBlinkDB_a518685f4f427530f71e8202f95d85f6c}{del}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Deletes a key-\/value pair. \end{DoxyCompactList}\item 
+size\+\_\+t \mbox{\hyperlink{classBlinkDB_a8f908b81127c036cef7a05ff1a09ed6b}{size}} () const
+\begin{DoxyCompactList}\small\item\em Returns the number of key-\/value pairs in memory. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBlinkDB_af24c34dad7e212324f5b1d8cb3b5fb79}{persist\+To\+File}} ()
+\begin{DoxyCompactList}\small\item\em Writes all in-\/memory data to the persistence file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classBlinkDB_a764d8f57d14e4fe08d26a4d12b464897}{load\+From\+File}} ()
+\begin{DoxyCompactList}\small\item\em Loads data from persistence file into memory. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBlinkDB_a242c99c29d77cfd6060cb3e578c23ccb}{update\+LRU}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Updates the LRU cache when a key is accessed. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classBlinkDB_a7b376b877afc7b20a412647dcfd8f339}{restore\+From\+Disk}} (const std\+::string \&key)
+\begin{DoxyCompactList}\small\item\em Restores an evicted key from disk. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::unordered\+\_\+map$<$ std\+::string, std\+::string $>$ \mbox{\hyperlink{classBlinkDB_a708df9686c42f87fbdaf44b476ad7315}{store}}
+\begin{DoxyCompactList}\small\item\em Main storage for key-\/value pairs. \end{DoxyCompactList}\item 
+std\+::list$<$ std\+::string $>$ \mbox{\hyperlink{classBlinkDB_a50c9934dcc56a62dd54c724804f02da3}{lru\+\_\+keys}}
+\begin{DoxyCompactList}\small\item\em LRU list to track key access order. \end{DoxyCompactList}\item 
+std\+::unordered\+\_\+map$<$ std\+::string, std\+::list$<$ std\+::string $>$\+::iterator $>$ \mbox{\hyperlink{classBlinkDB_a13629025b379d8ea4f1c7faf1cf1652d}{lru\+\_\+map}}
+\begin{DoxyCompactList}\small\item\em Map to quickly locate keys in the LRU list. \end{DoxyCompactList}\item 
+std\+::unordered\+\_\+map$<$ std\+::string, bool $>$ \mbox{\hyperlink{classBlinkDB_a4365ade0091ad75336904cd5cdff971f}{evicted\+\_\+keys}}
+\begin{DoxyCompactList}\small\item\em Tracks keys that have been evicted from memory. \end{DoxyCompactList}\item 
+std\+::shared\+\_\+mutex \mbox{\hyperlink{classBlinkDB_a14f31ceaf09cb4029a3a0612f62e94fe}{db\+\_\+mutex}}
+\begin{DoxyCompactList}\small\item\em Mutex for thread-\/safe operations. \end{DoxyCompactList}\item 
+const size\+\_\+t \mbox{\hyperlink{classBlinkDB_a34d60e561791dc2bc437805d478369bc}{MAX\+\_\+\+CACHE\+\_\+\+SIZE}} = 10000
+\begin{DoxyCompactList}\small\item\em Maximum number of keys to keep in memory. \end{DoxyCompactList}\item 
+const std\+::string \mbox{\hyperlink{classBlinkDB_abbb5fce57578999cbc37e0634f257956}{PERSISTENCE\+\_\+\+FILE}} = "{}blinkdb\+\_\+snapshot.\+txt"{}
+\begin{DoxyCompactList}\small\item\em File path for data persistence. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classBlinkDB_af9d4ae666fd78d099a491b4f5ae2de70}{dirty}} = false
+\begin{DoxyCompactList}\small\item\em Flag indicating if data has been modified since last save. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A high-\/performance in-\/memory key-\/value database with LRU caching. 
+
+\doxylink{classBlinkDB}{Blink\+DB} provides efficient storage and retrieval of key-\/value pairs with LRU-\/based cache eviction and persistence capabilities. It supports basic operations like set, get, and delete while maintaining thread safety through shared mutexes. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classBlinkDB_a69140f26047029abd72d3e3354af0727}\label{classBlinkDB_a69140f26047029abd72d3e3354af0727} 
+\index{BlinkDB@{BlinkDB}!BlinkDB@{BlinkDB}}
+\index{BlinkDB@{BlinkDB}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{BlinkDB()}{BlinkDB()}}
+{\footnotesize\ttfamily Blink\+DB\+::\+Blink\+DB (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Constructor that initializes the database. 
+
+Constructor initializes the database and loads data from disk.
+
+Loads any existing data from the persistence file.
+
+Loads any existing data from the persistence file into memory when the database is first created. \Hypertarget{classBlinkDB_a2bf225df41dbb50b8c6950cdcecde9ae}\label{classBlinkDB_a2bf225df41dbb50b8c6950cdcecde9ae} 
+\index{BlinkDB@{BlinkDB}!````~BlinkDB@{\texorpdfstring{$\sim$}{\string~}BlinkDB}}
+\index{````~BlinkDB@{\texorpdfstring{$\sim$}{\string~}BlinkDB}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}BlinkDB()}{\string~BlinkDB()}}
+{\footnotesize\ttfamily Blink\+DB\+::\texorpdfstring{$\sim$}{\string~}\+Blink\+DB (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Destructor that ensures data is persisted. 
+
+Destructor ensures data is persisted if modified.
+
+If any data has been modified (dirty flag is true), saves all data to the persistence file before cleanup.
+
+If any data has been modified since the last save (dirty flag is true), the destructor will save all data to the persistence file before cleanup. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classBlinkDB_a518685f4f427530f71e8202f95d85f6c}\label{classBlinkDB_a518685f4f427530f71e8202f95d85f6c} 
+\index{BlinkDB@{BlinkDB}!del@{del}}
+\index{del@{del}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{del()}{del()}}
+{\footnotesize\ttfamily bool Blink\+DB\+::del (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Deletes a key-\/value pair. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to delete \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the key was found and deleted, false otherwise
+\end{DoxyReturn}
+Thread-\/safe method that removes a key-\/value pair from both the store and the LRU cache.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to delete \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the key was found and deleted, false otherwise
+\end{DoxyReturn}
+This method acquires a unique lock, removes the key from both the store and the LRU cache, and marks the database as dirty. \Hypertarget{classBlinkDB_af9a9eae004f2a782e17edd65394d58e6}\label{classBlinkDB_af9a9eae004f2a782e17edd65394d58e6} 
+\index{BlinkDB@{BlinkDB}!get@{get}}
+\index{get@{get}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily std\+::string Blink\+DB\+::get (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})}
+
+
+
+Gets the value associated with a key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to look up \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The value associated with the key, or "{}\+NULL"{} if not found
+\end{DoxyReturn}
+Thread-\/safe method that retrieves a value, potentially restoring it from disk if it was evicted, and updates the LRU cache.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to look up \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The value associated with the key, or "{}\+NULL"{} if not found
+\end{DoxyReturn}
+This method first acquires a shared lock for reading. If the key is not in memory but has been evicted, it attempts to restore it from disk. It then updates the LRU cache to reflect this access. \Hypertarget{classBlinkDB_a764d8f57d14e4fe08d26a4d12b464897}\label{classBlinkDB_a764d8f57d14e4fe08d26a4d12b464897} 
+\index{BlinkDB@{BlinkDB}!loadFromFile@{loadFromFile}}
+\index{loadFromFile@{loadFromFile}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{loadFromFile()}{loadFromFile()}}
+{\footnotesize\ttfamily void Blink\+DB\+::load\+From\+File (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Loads data from persistence file into memory. 
+
+Called during initialization to restore previously saved data.
+
+This method reads the persistence file and loads all key-\/value pairs into memory, adding them to the LRU cache as well. \Hypertarget{classBlinkDB_af24c34dad7e212324f5b1d8cb3b5fb79}\label{classBlinkDB_af24c34dad7e212324f5b1d8cb3b5fb79} 
+\index{BlinkDB@{BlinkDB}!persistToFile@{persistToFile}}
+\index{persistToFile@{persistToFile}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{persistToFile()}{persistToFile()}}
+{\footnotesize\ttfamily void Blink\+DB\+::persist\+To\+File (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Writes all in-\/memory data to the persistence file. 
+
+Saves all key-\/value pairs currently in memory to disk and resets the dirty flag.
+
+This method saves all key-\/value pairs currently in memory to the persistence file and resets the dirty flag. \Hypertarget{classBlinkDB_a7b376b877afc7b20a412647dcfd8f339}\label{classBlinkDB_a7b376b877afc7b20a412647dcfd8f339} 
+\index{BlinkDB@{BlinkDB}!restoreFromDisk@{restoreFromDisk}}
+\index{restoreFromDisk@{restoreFromDisk}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{restoreFromDisk()}{restoreFromDisk()}}
+{\footnotesize\ttfamily void Blink\+DB\+::restore\+From\+Disk (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Restores an evicted key from disk. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to restore\\
+\hline
+\end{DoxyParams}
+When a key has been evicted from memory but is requested again, this method reads the persistence file to find and restore it.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to restore\\
+\hline
+\end{DoxyParams}
+When a key has been evicted from memory but is requested again, this method reads the persistence file to find and restore the key-\/value pair. \Hypertarget{classBlinkDB_a48fdabd2e183729f2bc6d6262d83379e}\label{classBlinkDB_a48fdabd2e183729f2bc6d6262d83379e} 
+\index{BlinkDB@{BlinkDB}!set@{set}}
+\index{set@{set}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{set()}{set()}}
+{\footnotesize\ttfamily void Blink\+DB\+::set (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key,  }\item[{const std\+::string \&}]{value }\end{DoxyParamCaption})}
+
+
+
+Sets a value for the given key. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to set \\
+\hline
+{\em value} & The value to associate with the key\\
+\hline
+\end{DoxyParams}
+Thread-\/safe method that updates or creates a key-\/value pair and updates the LRU cache.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key to set \\
+\hline
+{\em value} & The value to associate with the key\\
+\hline
+\end{DoxyParams}
+This method acquires a unique lock to ensure thread safety, updates the LRU cache, and marks the database as dirty. \Hypertarget{classBlinkDB_a8f908b81127c036cef7a05ff1a09ed6b}\label{classBlinkDB_a8f908b81127c036cef7a05ff1a09ed6b} 
+\index{BlinkDB@{BlinkDB}!size@{size}}
+\index{size@{size}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{size()}{size()}}
+{\footnotesize\ttfamily size\+\_\+t Blink\+DB\+::size (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Returns the number of key-\/value pairs in memory. 
+
+\begin{DoxyReturn}{Returns}
+Current size of the database
+\end{DoxyReturn}
+Thread-\/safe method that returns the count of key-\/value pairs currently stored in memory.
+
+\begin{DoxyReturn}{Returns}
+Current size of the database
+\end{DoxyReturn}
+This method acquires a shared lock and returns the number of key-\/value pairs currently stored in memory. \Hypertarget{classBlinkDB_a242c99c29d77cfd6060cb3e578c23ccb}\label{classBlinkDB_a242c99c29d77cfd6060cb3e578c23ccb} 
+\index{BlinkDB@{BlinkDB}!updateLRU@{updateLRU}}
+\index{updateLRU@{updateLRU}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{updateLRU()}{updateLRU()}}
+{\footnotesize\ttfamily void Blink\+DB\+::update\+LRU (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{key }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Updates the LRU cache when a key is accessed. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key being accessed\\
+\hline
+\end{DoxyParams}
+Implements the Least Recently Used caching policy by moving accessed keys to the front of the list and evicting least recently used keys when necessary.
+
+
+\begin{DoxyParams}{Parameters}
+{\em key} & The key being accessed\\
+\hline
+\end{DoxyParams}
+This method implements the Least Recently Used (LRU) caching policy. It moves the accessed key to the front of the LRU list and evicts the least recently used key if the cache size exceeds the maximum. 
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classBlinkDB_a14f31ceaf09cb4029a3a0612f62e94fe}\label{classBlinkDB_a14f31ceaf09cb4029a3a0612f62e94fe} 
+\index{BlinkDB@{BlinkDB}!db\_mutex@{db\_mutex}}
+\index{db\_mutex@{db\_mutex}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{db\_mutex}{db\_mutex}}
+{\footnotesize\ttfamily std\+::shared\+\_\+mutex Blink\+DB\+::db\+\_\+mutex\hspace{0.3cm}{\ttfamily [mutable]}, {\ttfamily [private]}}
+
+
+
+Mutex for thread-\/safe operations. 
+
+\Hypertarget{classBlinkDB_af9d4ae666fd78d099a491b4f5ae2de70}\label{classBlinkDB_af9d4ae666fd78d099a491b4f5ae2de70} 
+\index{BlinkDB@{BlinkDB}!dirty@{dirty}}
+\index{dirty@{dirty}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{dirty}{dirty}}
+{\footnotesize\ttfamily bool Blink\+DB\+::dirty = false\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Flag indicating if data has been modified since last save. 
+
+\Hypertarget{classBlinkDB_a4365ade0091ad75336904cd5cdff971f}\label{classBlinkDB_a4365ade0091ad75336904cd5cdff971f} 
+\index{BlinkDB@{BlinkDB}!evicted\_keys@{evicted\_keys}}
+\index{evicted\_keys@{evicted\_keys}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{evicted\_keys}{evicted\_keys}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$std\+::string, bool$>$ Blink\+DB\+::evicted\+\_\+keys\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Tracks keys that have been evicted from memory. 
+
+\Hypertarget{classBlinkDB_a50c9934dcc56a62dd54c724804f02da3}\label{classBlinkDB_a50c9934dcc56a62dd54c724804f02da3} 
+\index{BlinkDB@{BlinkDB}!lru\_keys@{lru\_keys}}
+\index{lru\_keys@{lru\_keys}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{lru\_keys}{lru\_keys}}
+{\footnotesize\ttfamily std\+::list$<$std\+::string$>$ Blink\+DB\+::lru\+\_\+keys\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+LRU list to track key access order. 
+
+\Hypertarget{classBlinkDB_a13629025b379d8ea4f1c7faf1cf1652d}\label{classBlinkDB_a13629025b379d8ea4f1c7faf1cf1652d} 
+\index{BlinkDB@{BlinkDB}!lru\_map@{lru\_map}}
+\index{lru\_map@{lru\_map}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{lru\_map}{lru\_map}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$std\+::string, std\+::list$<$std\+::string$>$\+::iterator$>$ Blink\+DB\+::lru\+\_\+map\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Map to quickly locate keys in the LRU list. 
+
+\Hypertarget{classBlinkDB_a34d60e561791dc2bc437805d478369bc}\label{classBlinkDB_a34d60e561791dc2bc437805d478369bc} 
+\index{BlinkDB@{BlinkDB}!MAX\_CACHE\_SIZE@{MAX\_CACHE\_SIZE}}
+\index{MAX\_CACHE\_SIZE@{MAX\_CACHE\_SIZE}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{MAX\_CACHE\_SIZE}{MAX\_CACHE\_SIZE}}
+{\footnotesize\ttfamily const size\+\_\+t Blink\+DB\+::\+MAX\+\_\+\+CACHE\+\_\+\+SIZE = 10000\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Maximum number of keys to keep in memory. 
+
+\Hypertarget{classBlinkDB_abbb5fce57578999cbc37e0634f257956}\label{classBlinkDB_abbb5fce57578999cbc37e0634f257956} 
+\index{BlinkDB@{BlinkDB}!PERSISTENCE\_FILE@{PERSISTENCE\_FILE}}
+\index{PERSISTENCE\_FILE@{PERSISTENCE\_FILE}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{PERSISTENCE\_FILE}{PERSISTENCE\_FILE}}
+{\footnotesize\ttfamily const std\+::string Blink\+DB\+::\+PERSISTENCE\+\_\+\+FILE = "{}blinkdb\+\_\+snapshot.\+txt"{}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+File path for data persistence. 
+
+\Hypertarget{classBlinkDB_a708df9686c42f87fbdaf44b476ad7315}\label{classBlinkDB_a708df9686c42f87fbdaf44b476ad7315} 
+\index{BlinkDB@{BlinkDB}!store@{store}}
+\index{store@{store}!BlinkDB@{BlinkDB}}
+\doxysubsubsection{\texorpdfstring{store}{store}}
+{\footnotesize\ttfamily std\+::unordered\+\_\+map$<$std\+::string, std\+::string$>$ Blink\+DB\+::store\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Main storage for key-\/value pairs. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{blinkdb_8h}{blinkdb.\+h}}\item 
+src/\mbox{\hyperlink{blinkdb_8cpp}{blinkdb.\+cpp}}\end{DoxyCompactItemize}

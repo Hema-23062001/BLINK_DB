@@ -1,0 +1,64 @@
+\doxysection{RESPParser Class Reference}
+\hypertarget{classRESPParser}{}\label{classRESPParser}\index{RESPParser@{RESPParser}}
+
+
+Parser for Redis RESP (REdis Serialization Protocol) messages.  
+
+
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{classRESPParser_a8a5fb49716241a1799adc3f66a12f3b9}{parse}} (const std\+::string \&raw\+\_\+message)
+\begin{DoxyCompactList}\small\item\em Parse a RESP protocol message. \end{DoxyCompactList}\item 
+static std\+::vector$<$ std\+::string $>$ \mbox{\hyperlink{classRESPParser_a8a5fb49716241a1799adc3f66a12f3b9}{parse}} (const std\+::string \&raw\+\_\+message)
+\begin{DoxyCompactList}\small\item\em Parse a RESP protocol message. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Parser for Redis RESP (REdis Serialization Protocol) messages. 
+
+Converts raw RESP protocol messages into a vector of strings representing the command and its arguments. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRESPParser_a8a5fb49716241a1799adc3f66a12f3b9}\label{classRESPParser_a8a5fb49716241a1799adc3f66a12f3b9} 
+\index{RESPParser@{RESPParser}!parse@{parse}}
+\index{parse@{parse}!RESPParser@{RESPParser}}
+\doxysubsubsection{\texorpdfstring{parse()}{parse()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily static std\+::vector$<$ std\+::string $>$ RESPParser\+::parse (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{raw\+\_\+message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Parse a RESP protocol message. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em raw\+\_\+message} & The raw message to parse \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vector of strings representing the command and its arguments 
+\end{DoxyReturn}
+\Hypertarget{classRESPParser_a8a5fb49716241a1799adc3f66a12f3b9}\label{classRESPParser_a8a5fb49716241a1799adc3f66a12f3b9} 
+\index{RESPParser@{RESPParser}!parse@{parse}}
+\index{parse@{parse}!RESPParser@{RESPParser}}
+\doxysubsubsection{\texorpdfstring{parse()}{parse()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily static std\+::vector$<$ std\+::string $>$ RESPParser\+::parse (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{raw\+\_\+message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+
+
+Parse a RESP protocol message. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em raw\+\_\+message} & The raw message to parse \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Vector of strings representing the command and its arguments 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src/\mbox{\hyperlink{Multiserver_8cpp}{Multiserver.\+cpp}}\item 
+src/\mbox{\hyperlink{server_8cpp}{server.\+cpp}}\end{DoxyCompactItemize}

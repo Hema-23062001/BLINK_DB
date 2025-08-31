@@ -1,0 +1,47 @@
+SET: -nanSET: -nanSET: 0.00SET: 1000.00SET: 0.00SET: -nanSET: 5000.00SET: 0.00SET: 0.00SET: 6000.00SET: 150756.98SET: 150756.98SET: 150756.98SET: 150764.95SET: 150768.94SET: 150760.97SET: 150780.89SET: 150896.42SET: 150904.39SET: 151023.91SET: 153165.67SET: 153165.67SET: 153171.66SET: 153167.67SET: 153173.66SET: 153179.64SET: 153185.62SET: 153205.59SET: 153231.55SET: 153241.52====== SET ======
+  100000 requests completed in 0.75 seconds
+  100 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 900 1 300 10 60 10000
+  host configuration "appendonly": no
+  multi-thread: yes
+  threads: 10
+
+0.00% <= 0.4 milliseconds
+0.04% <= 0.5 milliseconds
+17.11% <= 0.6 milliseconds
+92.25% <= 0.7 milliseconds
+94.04% <= 0.8 milliseconds
+97.15% <= 0.9 milliseconds
+97.25% <= 1.0 milliseconds
+97.28% <= 1.1 milliseconds
+97.65% <= 1.2 milliseconds
+99.33% <= 1.3 milliseconds
+99.66% <= 1.4 milliseconds
+99.80% <= 1.5 milliseconds
+99.83% <= 1.6 milliseconds
+99.88% <= 1.7 milliseconds
+99.92% <= 1.8 milliseconds
+99.95% <= 1.9 milliseconds
+99.97% <= 2 milliseconds
+100.00% <= 3 milliseconds
+100.00% <= 3 milliseconds
+133155.80 requests per second
+
+GET: -nanGET: -nanGET: -nanGET: -nanGET: infGET: infGET: infGET: infGET: infGET: 22000.00GET: 152464.00GET: 152468.00GET: 152472.00GET: 152476.00GET: 152484.00GET: 152504.00GET: 152672.00GET: 152406.38GET: 152418.33GET: 152434.27GET: 155780.00GET: 155784.00GET: 155786.00GET: 155818.00GET: 155834.00GET: 155840.00GET: 155858.00GET: 155822.36GET: 155832.34GET: 155834.33====== GET ======
+  100000 requests completed in 0.75 seconds
+  100 parallel clients
+  3 bytes payload
+  keep alive: 1
+  host configuration "save": 900 1 300 10 60 10000
+  host configuration "appendonly": no
+  multi-thread: yes
+  threads: 10
+
+95.76% <= 1 milliseconds
+99.96% <= 2 milliseconds
+100.00% <= 2 milliseconds
+132978.73 requests per second
+
+
